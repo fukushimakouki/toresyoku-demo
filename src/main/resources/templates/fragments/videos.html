@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<!--
+  参考動画（static/js/suggestion-videos.js）を使う画面の <head> に入れる。
+  動画は POST /api/youtube-videos で探すので、CSRF トークンも置く。
+-->
+<th:block th:fragment="assets">
+  <meta name="youtube-videos-url" th:content="@{/api/youtube-videos}">
+  <meta name="_csrf" th:content="${_csrf.token}">
+  <meta name="_csrf_header" th:content="${_csrf.headerName}">
+  <link rel="stylesheet" th:href="@{/css/suggestion-videos.css}">
+  <script defer th:src="@{/js/suggestion-videos.js}"></script>
+</th:block>
+
+</head>
+<body>
+
+<!-- 献立・種目1つ分の参考動画欄。kind は meal か workout。 -->
+<div th:fragment="slot(kind, query)" th:attr="data-video-kind=${kind},data-video-query=${query}"></div>
+
+</body>
+</html>
+

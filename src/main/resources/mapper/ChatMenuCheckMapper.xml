@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.toresyoku.mapper.ChatMenuCheckMapper">
+
+    <insert id="upsertAll">
+        INSERT INTO chat_menu_check (user_id, exchange_id, item_key, item_name, done, actual_sets, activity_log_id)
+        VALUES
+        <foreach collection="rows" item="row" separator=",">
+            (#{row.userId}, #{row.exchangeId}, #{row.itemKey}, #{row.itemName}, #{row.done}, #{row.actualSets}, #{row.activityLogId})
+        </foreach>
+        ON DUPLICATE KEY UPDATE
+            item_name = VALUES(item_name),
+            done = VALUES(done),
+            actual_sets = VALUES(actual_sets),
+            activity_log_id = VALUES(activity_log_id)
+    </insert>
+
+    <select id="findByExchangeIds" resultType="ChatMenuCheck">
+        SELECT id, user_id, exchange_id, item_key, item_name, done, actual_sets, activity_log_id, created_at, updated_at
+        FROM chat_menu_check
+        WHERE user_id = #{userId}
+          AND exchange_id IN
+          <foreach collection="exchangeIds" item="id" open="(" separator="," close=")">
+              #{id}
+          </foreach>
+        ORDER BY exchange_id ASC, id ASC
+    </select>
+
+    <select id="findAllByUser" resultType="ChatMenuCheck">
+        SELECT id, user_id, exchange_id, item_key, item_name, done, actual_sets, activity_log_id, created_at, updated_at
+        FROM chat_menu_check
+        WHERE user_id = #{userId}
+        ORDER BY exchange_id ASC, id ASC
+    </select>
+
+</mapper>
+

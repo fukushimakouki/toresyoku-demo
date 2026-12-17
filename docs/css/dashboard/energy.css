@@ -1,0 +1,32 @@
+/* Daily energy uses the dashboard's paper surfaces, firm rules and theme color. */
+.energy-breakdown { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line); padding:20px 0; gap:20px; }
+.energy-breakdown>div { min-width:0; }
+.energy-breakdown span { display:block; color:var(--ink); font-size:12px; font-weight:600; }
+.energy-breakdown span small { display:block; margin-top:5px; color:var(--muted); font-size:10px; font-weight:400; line-height:1.7; }
+.energy-breakdown strong { display:block; margin-top:12px; color:var(--ink); font-size:24px; font-variant-numeric:tabular-nums; }
+.energy-breakdown strong small { font-size:11px; font-weight:400; }
+.energy-notice { border-left:3px solid var(--green); padding:10px 14px; margin-top:18px; background:var(--bg); color:var(--ink); font-size:12px; line-height:1.9; }
+.energy-actions { display:flex; flex-wrap:wrap; gap:12px 24px; padding-top:20px; }
+body[data-concept] .energy-actions .text-button { color:var(--green); font-size:12px; min-height:36px; }
+.energy-method { margin-top:18px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:11px; line-height:1.9; }
+.energy-method summary { cursor:pointer; color:var(--ink); }
+.energy-method p { margin:10px 0 0; }
+.energy-walking { display:flex; align-items:center; flex-wrap:wrap; gap:16px 24px; padding:24px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-top:20px; }
+.energy-walking>div { flex:1; min-width:180px; }
+.energy-walking h3 { color:var(--ink); font-size:14px; }
+.energy-walking p { color:var(--muted); font-size:11px; margin-top:6px; }
+.energy-walking>strong { color:var(--ink); font-size:28px; font-variant-numeric:tabular-nums; }
+.energy-walking>strong small { font-size:12px; margin-left:6px; font-weight:400; }
+.energy-walking .text-button { color:var(--green); }
+@media(max-width:600px) {
+ .energy-breakdown { grid-template-columns:1fr; gap:0; padding:8px 0; }
+ .energy-breakdown>div { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; }
+ .energy-breakdown>div+div { border-top:1px solid var(--line); }
+ .energy-breakdown strong { margin:0; white-space:nowrap; font-size:23px; }
+ .energy-actions { gap:6px 18px; }
+ .energy-notice { font-size:11px; }
+ .energy-walking { gap:14px; padding:20px 0; }
+ .energy-walking>div { min-width:160px; }
+ .energy-walking>.text-button { flex-basis:100%; justify-content:flex-start; min-height:36px; }
+}
+

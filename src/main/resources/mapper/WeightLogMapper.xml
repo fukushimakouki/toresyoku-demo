@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.toresyoku.mapper.WeightLogMapper">
+
+    <sql id="columns">
+        id, user_id, logged_on, weight_kg, created_at, updated_at
+    </sql>
+
+    <!-- (user_id, logged_on) に一意制約があるので、同じ日の2回目は更新になる。 -->
+    <insert id="upsert">
+        INSERT INTO weight_log (user_id, logged_on, weight_kg)
+        VALUES (#{userId}, #{loggedOn}, #{weightKg})
+        ON DUPLICATE KEY UPDATE weight_kg = VALUES(weight_kg)
+    </insert>
+
+    <select id="findLatest" resultType="WeightLog">
+        SELECT <include refid="columns"/>
+        FROM weight_log
+        WHERE user_id = #{userId}
+        ORDER BY logged_on DESC
+        LIMIT 1
+    </select>
+
+    <!-- 新しい順に limit 件取ってから、グラフ用に古い順へ並べ直す。 -->
+    <select id="findRecent" resultType="WeightLog">
+        SELECT <include refid="columns"/>
+        FROM (
+            SELECT <include refid="columns"/>
+            FROM weight_log
+            WHERE user_id = #{userId}
+            ORDER BY logged_on DESC
+            LIMIT #{limit}
+        ) AS recent
+        ORDER BY logged_on ASC
+    </select>
+
+    <!-- ダッシュボードのカレンダー・グラフ用。全期間を古い順に。 -->
+    <select id="findAll" resultType="WeightLog">
+        SELECT <include refid="columns"/>
+        FROM weight_log
+        WHERE user_id = #{userId}
+        ORDER BY logged_on ASC
+    </select>
+
+    <select id="findByDate" resultType="WeightLog">
+        SELECT <include refid="columns"/>
+        FROM weight_log
+        WHERE user_id = #{userId} AND logged_on = #{loggedOn}
+    </select>
+
+    <delete id="deleteByUserAndDate">
+        DELETE FROM weight_log
+        WHERE user_id = #{userId} AND logged_on = #{loggedOn}
+    </delete>
+
+</mapper>
+

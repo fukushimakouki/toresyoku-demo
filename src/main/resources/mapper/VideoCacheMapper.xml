@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.toresyoku.mapper.VideoCacheMapper">
+
+    <select id="find" resultType="VideoCache">
+        SELECT kind, query, video_id, title, channel, view_count, fetched_at
+        FROM video_cache
+        WHERE kind = #{kind} AND query = #{query}
+    </select>
+
+    <insert id="upsert">
+        INSERT INTO video_cache (kind, query, video_id, title, channel, view_count, fetched_at)
+        VALUES (#{kind}, #{query}, #{videoId}, #{title}, #{channel}, #{viewCount}, CURRENT_TIMESTAMP)
+        ON DUPLICATE KEY UPDATE
+            video_id   = VALUES(video_id),
+            title      = VALUES(title),
+            channel    = VALUES(channel),
+            view_count = VALUES(view_count),
+            fetched_at = CURRENT_TIMESTAMP
+    </insert>
+
+</mapper>
+

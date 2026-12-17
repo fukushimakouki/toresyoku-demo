@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.toresyoku.mapper.StepLogMapper">
+
+    <insert id="upsert">
+        INSERT INTO daily_step_log (user_id, logged_on, steps)
+        VALUES (#{userId}, #{loggedOn}, #{steps})
+        ON DUPLICATE KEY UPDATE steps = VALUES(steps)
+    </insert>
+
+    <select id="findAll" resultType="StepLog">
+        SELECT user_id, logged_on, steps
+        FROM daily_step_log
+        WHERE user_id = #{userId}
+        ORDER BY logged_on ASC
+    </select>
+
+    <select id="findByDate" resultType="StepLog">
+        SELECT user_id, logged_on, steps
+        FROM daily_step_log
+        WHERE user_id = #{userId} AND logged_on = #{loggedOn}
+    </select>
+
+    <delete id="deleteByUserAndDate">
+        DELETE FROM daily_step_log
+        WHERE user_id = #{userId} AND logged_on = #{loggedOn}
+    </delete>
+
+</mapper>
+

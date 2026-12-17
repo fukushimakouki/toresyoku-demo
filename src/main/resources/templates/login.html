@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ログイン - トレ食</title>
+  <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+<main class="auth-layout">
+  <div class="auth-artwork">
+    <img th:src="@{/images/auth-brand.webp}" alt="トレ食 — 食事 × トレーニング = 理想の自分へ"
+         width="1322" height="1190" fetchpriority="high">
+  </div>
+
+  <section class="auth-panel" aria-labelledby="auth-title">
+    <div class="auth-content">
+      <h1 id="auth-title">ログイン</h1>
+
+      <p class="auth-notice" role="status" th:if="${param.signedUp}">登録が完了しました。作成したユーザーIDでログインしてください。</p>
+      <p class="auth-notice" role="status" th:if="${param.logout}">ログアウトしました。</p>
+      <p class="auth-alert" role="alert" th:if="${param.error}">ユーザーIDまたはパスワードが違います。</p>
+      <p class="auth-alert" role="alert" th:if="${param.noProfile}">プロフィールが見つかりませんでした。お手数ですが、新規登録からやり直してください。</p>
+
+      <form th:action="@{/login}" method="post" class="auth-form">
+        <div class="auth-field">
+          <label for="username">ユーザーID</label>
+          <input id="username" type="text" name="username" autocomplete="username"
+                 autocapitalize="none" spellcheck="false" required maxlength="50">
+        </div>
+
+        <div class="auth-field">
+          <label for="password">パスワード</label>
+          <input id="password" type="password" name="password" autocomplete="current-password" required>
+        </div>
+
+        <button type="submit" class="auth-submit">ログイン</button>
+      </form>
+
+      <p class="auth-switch"><a th:href="@{/signup}">新規登録の方はこちら</a></p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
+

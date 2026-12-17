@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.toresyoku.mapper.ActivityLogMapper">
+
+    <sql id="columns">
+        id, user_id, kind, recorded_on, title, detail, meal_type, quantity,
+        minutes, sets, reps, calories, protein_g, fat_g, carbohydrates_g, fiber_g, salt_g,
+        created_at, updated_at
+    </sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO activity_log
+            (user_id, kind, recorded_on, title, detail, meal_type, quantity, minutes, sets, reps, calories,
+             protein_g, fat_g, carbohydrates_g, fiber_g, salt_g)
+        VALUES
+            (#{userId}, #{kind}, #{recordedOn}, #{title}, #{detail}, #{mealType}, #{quantity},
+             #{minutes}, #{sets}, #{reps}, #{calories},
+             #{proteinG}, #{fatG}, #{carbohydratesG}, #{fiberG}, #{saltG})
+    </insert>
+
+    <update id="update">
+        UPDATE activity_log
+        SET recorded_on = #{recordedOn},
+            title       = #{title},
+            detail      = #{detail},
+            meal_type   = #{mealType},
+            quantity    = #{quantity},
+            minutes     = #{minutes},
+            sets        = #{sets},
+            reps        = #{reps},
+            calories    = #{calories}
+        WHERE id = #{id} AND user_id = #{userId} AND kind = #{kind}
+    </update>
+
+    <!-- ダッシュボードに出している項目だけ書き換える。量・時間・メモなどは残す。 -->
+    <update id="updateFromDashboard">
+        UPDATE activity_log
+        SET title           = #{title},
+            calories        = #{calories},
+            meal_type       = #{mealType},
+            protein_g       = #{proteinG},
+            fat_g           = #{fatG},
+            carbohydrates_g = #{carbohydratesG},
+            fiber_g         = #{fiberG},
+            salt_g          = #{saltG}
+        WHERE id = #{id} AND user_id = #{userId} AND kind = #{kind}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM activity_log
+        WHERE id = #{id} AND user_id = #{userId} AND kind = #{kind}
+    </delete>
+
+    <select id="findByIdAndUser" resultType="ActivityLog">
+        SELECT <include refid="columns"/>
+        FROM activity_log
+        WHERE id = #{id} AND user_id = #{userId} AND kind = #{kind}
+    </select>
+
+    <select id="findByRange" resultType="ActivityLog">
+        SELECT <include refid="columns"/>
+        FROM activity_log
+        WHERE user_id = #{userId} AND kind = #{kind}
+          AND recorded_on BETWEEN #{from} AND #{to}
+        ORDER BY recorded_on DESC, id DESC
+        LIMIT #{limit}
+    </select>
+
+    <select id="findAllByUser" resultType="ActivityLog">
+        SELECT <include refid="columns"/>
+        FROM activity_log
+        WHERE user_id = #{userId}
+        ORDER BY recorded_on ASC, id ASC
+    </select>
+
+    <select id="findIdsByDate" resultType="long">
+        SELECT id
+        FROM activity_log
+        WHERE user_id = #{userId} AND kind = #{kind} AND recorded_on = #{recordedOn}
+    </select>
+
+</mapper>
+

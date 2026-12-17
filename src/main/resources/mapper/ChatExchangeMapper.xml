@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.toresyoku.mapper.ChatExchangeMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO chat_exchange (user_id, topic, message, reply, sample, menu_json)
+        VALUES (#{userId}, #{topic}, #{message}, #{reply}, #{sample}, #{menuJson})
+    </insert>
+
+    <select id="findLatest" resultType="ChatExchange">
+        SELECT id, user_id, topic, message, reply, sample, menu_json, created_at
+        FROM chat_exchange
+        WHERE user_id = #{userId} AND topic = #{topic}
+        ORDER BY id DESC
+        LIMIT #{limit}
+    </select>
+
+    <select id="findByIdAndUser" resultType="ChatExchange">
+        SELECT id, user_id, topic, message, reply, sample, menu_json, created_at
+        FROM chat_exchange
+        WHERE id = #{id} AND user_id = #{userId}
+    </select>
+
+    <select id="findLatestWithMenu" resultType="ChatExchange">
+        SELECT id, user_id, topic, message, reply, sample, menu_json, created_at
+        FROM chat_exchange
+        WHERE user_id = #{userId} AND menu_json IS NOT NULL
+        ORDER BY id DESC
+        LIMIT #{limit}
+    </select>
+
+    <select id="findAllWithMenu" resultType="ChatExchange">
+        SELECT id, user_id, topic, message, reply, sample, menu_json, created_at
+        FROM chat_exchange
+        WHERE user_id = #{userId} AND menu_json IS NOT NULL
+        ORDER BY id DESC
+    </select>
+
+</mapper>
+

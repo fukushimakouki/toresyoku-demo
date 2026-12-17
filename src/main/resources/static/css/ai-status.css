@@ -1,0 +1,120 @@
+/* AI接続の状況（/ai-status）。共通部分は page.css。
+   原因の大分類ごとにバッジの色を分け、一目で見分けられるようにする。 */
+
+.ai-badge {
+  display: inline-block;
+  padding: 1px 9px;
+  border: 1px solid;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ai-ok { color: #1f6b47; background: #e6f4ec; border-color: #b9dfc9; }
+/* APIが使えない：直すか待たないと続く */
+.ai-API { color: #a3201b; background: #fdecea; border-color: #f3b9b4; }
+/* 通信・混雑：一時的なことが多い */
+.ai-CONNECTION { color: #8a5a00; background: #fff6e5; border-color: #f0d9a8; }
+/* AIの返答：API は動いている */
+.ai-RESPONSE { color: #1d4f91; background: #e8f0fb; border-color: #b8cdee; }
+.ai-OTHER { color: #4a5550; background: #eef1ef; border-color: #d3dad6; }
+
+.mono { font-family: Consolas, 'Courier New', monospace; }
+
+/* 「いまの状態」と「接続テスト」を横に並べる。 */
+.ai-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.ai-section { margin-top: 20px; }
+
+.ai-headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 6px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ai-headline small {
+  width: 100%;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.ai-detail {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.ai-settings {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 18px;
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.ai-settings dt { color: var(--muted); }
+.ai-settings dd { margin: 0; overflow-wrap: anywhere; }
+
+.ai-list,
+.ai-legend {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.ai-list li,
+.ai-legend li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.ai-list li strong { margin-right: 8px; }
+.ai-list-hint { margin: 6px 0 0; }
+
+.ai-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin-top: 0;
+}
+
+.ai-legend-text { display: block; margin-top: 4px; }
+
+.ai-table-wrap { overflow-x: auto; }
+
+.ai-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ai-table th,
+.ai-table td {
+  padding: 9px 8px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.ai-table th { border-top: 0; color: var(--muted); font-size: 12px; font-weight: 600; }
+.ai-table td:nth-child(-n+3) { white-space: nowrap; }
+
+@media (max-width: 720px) {
+  .ai-grid { grid-template-columns: 1fr; }
+  .ai-legend { grid-template-columns: 1fr; }
+}
+

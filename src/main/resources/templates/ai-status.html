@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c92228">
+  <title>AI接続の状況 - トレ食</title>
+  <link rel="icon" type="image/jpeg" th:href="@{/images/brand.jpg}">
+  <link rel="stylesheet" th:href="@{/css/page.css}">
+  <th:block th:replace="~{fragments/site :: site-theme}"></th:block>
+  <link rel="stylesheet" th:href="@{/css/ai-status.css}">
+</head>
+<body>
+<!--
+  ダッシュボードからはリンクしていない（発表では見せない、開発者向けの画面）。URL を直接開く。
+-->
+<div th:replace="~{fragments/site :: site-header}"></div>
+
+<main class="shell">
+  <div class="page-heading">
+    <h1>AI接続の状況</h1>
+    <p>Gemini API につながっているか、失敗したなら何が原因かを確認できます。</p>
+  </div>
+
+  <div class="ai-grid">
+
+    <!-- ===== いまの状態 ===== -->
+    <section class="panel" th:with="latest=${entries.isEmpty() ? null : entries[0]}">
+      <h2><span class="idx">01</span>いまの状態</h2>
+
+      <div th:if="${usingMock}">
+        <p class="ai-headline"><span class="ai-badge ai-OTHER">モック中</span>AIを呼ばず、サンプルを返しています</p>
+        <p class="hint" th:if="${settings.mock()}">application.properties の <code>gemini.mock=true</code> が原因です。false にして再起動すると AI を使います。</p>
+        <p class="hint" th:unless="${settings.mock()}">APIキーが未設定です。secrets.properties に <code>gemini.api-key</code>（または <code>anthropic.api-key</code>）を書いて、アプリを再起動してください。</p>
+      </div>
+
+      <div th:unless="${usingMock}">
+        <p class="ai-headline" th:if="${latest == null}">
+          まだ一度も AI を呼んでいません。「接続テスト」で確かめられます。
+        </p>
+        <th:block th:if="${latest != null}">
+          <p class="ai-headline">
+            <span th:replace="~{fragments/ai :: badge(${latest.reason()})}"></span>
+            <span th:text="${latest.ok()} ? 'つながっています' : '最後の呼び出しが失敗しました'">つながっています</span>
+            <small th:text="${#temporals.format(latest.at(), 'M/d HH:mm:ss')} + '・' + ${latest.feature()}">10/16 12:00:00・提案</small>
+          </p>
+          <p class="hint" th:if="${!latest.ok()}" th:text="${latest.reason().hint()}">対処</p>
+          <p class="ai-detail" th:if="${!latest.ok() and latest.detail() != null}" th:text="${latest.detail()}">詳細</p>
+        </th:block>
+      </div>
+
+      <dl class="ai-settings">
+        <dt>APIキー（Gemini）</dt>
+        <dd th:text="${settings.apiKeySet()} ? '設定あり' : '未設定'">設定あり</dd>
+        <dt>本命モデル</dt>
+        <dd class="mono" th:text="${settings.model()}">gemini-3.5-flash</dd>
+        <dt>予備モデル</dt>
+        <dd class="mono" th:text="${#strings.isEmpty(settings.fallbackModel())} ? 'なし' : ${settings.fallbackModel()}">gemini-3.6-flash</dd>
+        <dt>APIキー（Claude）</dt>
+        <dd th:text="${settings.claudeKeySet()} ? '設定あり（Geminiが失敗したら使う）' : '未設定（使わない）'">未設定（使わない）</dd>
+        <dt>第3段のモデル</dt>
+        <dd class="mono" th:text="${settings.claudeKeySet()} ? ${settings.claudeModel()} : 'なし'">claude-haiku-5-5</dd>
+      </dl>
+    </section>
+
+    <!-- ===== 接続テスト ===== -->
+    <section class="panel">
+      <h2><span class="idx">02</span>接続テスト</h2>
+      <p class="hint">本命・予備のモデルに短い質問を1回ずつ送ります（無料枠を1回分ずつ使います）。モック中でもキーがあれば実際に送ります。</p>
+      <form th:action="@{/ai-status/check}" method="post">
+        <button type="submit" class="button">接続テストをする</button>
+      </form>
+
+      <ul class="ai-list" th:if="${checkResults != null}">
+        <li th:each="r : ${checkResults}">
+          <strong class="mono" th:text="${r.model()}">gemini-3.5-flash</strong>
+          <span th:replace="~{fragments/ai :: badge(${r.reason()})}"></span>
+          <p class="hint ai-list-hint" th:if="${!r.ok()}" th:text="${r.reason().hint()}">対処</p>
+          <p class="ai-detail" th:if="${!r.ok()}"
+             th:text="${r.message()} + (${r.detail() != null} ? ' / ' + ${r.detail()} : '')">詳細</p>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ===== 直近の呼び出し ===== -->
+  <section class="panel ai-section">
+    <h2><span class="idx">03</span>直近の呼び出し</h2>
+    <p class="hint">新しい順に最大20件。アプリを再起動すると消えます。詳しいエラーはサーバーのログにも出ています。</p>
+    <p th:if="${entries.isEmpty()}">まだ記録がありません。</p>
+    <div class="ai-table-wrap" th:unless="${entries.isEmpty()}">
+      <table class="ai-table">
+        <thead>
+        <tr><th>時刻</th><th>機能</th><th>モデル</th><th>結果</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="e : ${entries}">
+          <td th:text="${#temporals.format(e.at(), 'M/d HH:mm:ss')}">10/16 12:00:00</td>
+          <td th:text="${e.feature()}">提案</td>
+          <td class="mono" th:text="${e.model()}">gemini-3.5-flash</td>
+          <td>
+            <span th:replace="~{fragments/ai :: badge(${e.reason()})}"></span>
+            <div class="ai-detail" th:if="${!e.ok()}"
+                 th:text="${e.message()} + (${e.detail() != null} ? ' / ' + ${e.detail()} : '')">詳細</div>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 原因の見方 ===== -->
+  <section class="panel ai-section">
+    <h2><span class="idx">04</span>原因の見方</h2>
+    <p class="hint">赤（APIが使えない）は設定を直すか待たないと何度やっても失敗します。黄・青は少し待ってもう一度試すと直ることが多いです。</p>
+    <ul class="ai-legend">
+      <li th:each="r : ${reasons}">
+        <span th:replace="~{fragments/ai :: badge(${r})}"></span>
+        <span class="ai-legend-text" th:text="${r.hint()}">対処</span>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer th:replace="~{fragments/site :: site-footer}"></footer>
+</body>
+</html>
+

@@ -1,0 +1,237 @@
+/* ダッシュボード以外の画面（/ai-status・エラー画面）の共通スタイル。
+   色・書体・上部バーはダッシュボード（css/dashboard/brand.css）に合わせている。 */
+
+:root {
+  /* テーマカラー。fragments/site.html の site-theme がプロフィールで選んだ色で上書きする。 */
+  --theme: #c92228;
+  --theme-dark: color-mix(in srgb, var(--theme) 82%, #000);
+  --ink: #272724;
+  --muted: #74736c;
+  --line: #d6d4cc;
+  --paper: #fcfaf6;
+  --bg: #f2f0e9;
+  --forest: #242422;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.7 Arial, 'Noto Sans CJK JP', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+h1, h2, p { margin: 0; }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #90adcc;
+  outline-offset: 3px;
+}
+
+/* ---- 上部バー ---- */
+
+.global-header {
+  height: 80px;
+  padding: 0 max(24px, calc((100% - 960px) / 2));
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: var(--forest);
+  border-bottom: 4px solid var(--theme);
+}
+
+.brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+
+/* ロゴ用の SVG フィルター（site-logo-filter）。場所を取らないよう隠す。 */
+.brand-color-filter { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+
+.brand-emblem {
+  display: block;
+  width: 52px;
+  height: 52px;
+  border: 1px solid #ffffff28;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.brand-name strong {
+  display: block;
+  font-size: 26px;
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -.06em;
+  color: #fff;
+}
+
+.brand-name strong > span { color: var(--theme); }
+
+.brand-name small {
+  display: block;
+  margin-top: 4px;
+  color: #b6b5ac;
+  font-size: 9px;
+  letter-spacing: .08em;
+}
+
+.header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: #d0d0c7;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.header-actions form { margin: 0; }
+
+.header-actions button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.header-actions a:hover,
+.header-actions button:hover { color: #fff; }
+
+.header-name { color: #9d9c94; font-weight: 400; }
+
+/* ---- 本文 ---- */
+
+.shell {
+  max-width: 960px;
+  width: calc(100% - 48px);
+  margin: 0 auto;
+  padding: 36px 0 64px;
+}
+
+.page-heading { margin-bottom: 28px; }
+
+.page-heading h1,
+.error-shell h1 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: .015em;
+  line-height: 1.55;
+}
+
+/* ダッシュボードの見出しと同じ、赤い斜めのバー。 */
+.page-heading h1::before,
+.error-shell h1::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: .85em;
+  margin-right: 13px;
+  background: var(--theme);
+  transform: skew(-12deg);
+}
+
+.page-heading p { margin-top: 4px; color: var(--muted); }
+
+.panel {
+  padding: 24px 26px;
+  background: var(--paper);
+  border-top: 3px solid #292925;
+}
+
+.panel h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.panel h2 .idx {
+  color: var(--theme);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hint { margin-bottom: 12px; color: var(--muted); font-size: 13px; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid var(--theme);
+  background: var(--theme);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button:hover { background: var(--theme-dark); border-color: var(--theme-dark); }
+
+.foot {
+  padding: 24px 0 32px;
+  color: #a4a197;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* ---- エラー画面 ---- */
+
+.error-shell {
+  max-width: 560px;
+  width: calc(100% - 48px);
+  margin: 0 auto;
+  padding: 72px 0 64px;
+}
+
+.error-code {
+  color: var(--theme);
+  font-family: Arial, sans-serif;
+  font-size: 72px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+
+.error-code small {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.error-shell h1 { margin: 22px 0 8px; font-size: 24px; }
+.error-shell .lead { color: var(--muted); }
+
+.error-actions {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 720px) {
+  .global-header { height: 66px; padding: 0 16px; gap: 12px; }
+  .brand-emblem { width: 40px; height: 40px; }
+  .brand-name strong { font-size: 22px; }
+  .brand-name small { display: none; }
+  .header-actions { gap: 14px; font-size: 11px; }
+  .header-name { display: none; }
+  .shell, .error-shell { width: calc(100% - 32px); }
+  .shell { padding-top: 24px; }
+  .page-heading h1 { font-size: 22px; }
+  .panel { padding: 20px 18px; }
+  .error-shell { padding-top: 48px; }
+  .error-code { font-size: 56px; }
+  .error-actions .button { width: 100%; }
+}
+

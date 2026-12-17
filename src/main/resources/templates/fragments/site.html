@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--
+  ダッシュボード以外の画面（/ai-status・エラー画面）で使う上部バー。見た目はダッシュボードのヘッダーに合わせている。
+  CSS は css/page.css。loginUser は GlobalModelAdvice が全画面に渡している。
+-->
+
+<!--
+  テーマカラー。ダッシュボードのプロフィールで選んだ色（localStorage、キーはダッシュボードの app.js と同じ）を
+  page.css の --theme に入れる。<head> の中で読み込むので、既定の赤が一瞬見えることはない。
+  未ログイン（エラー画面など）ではキーが引けないので既定の赤のまま。
+-->
+<th:block th:fragment="site-theme">
+  <script th:inline="javascript">
+    (function () {
+      var accountId = /*[[${loginUser != null ? loginUser.id : null}]]*/ null;
+      if (accountId == null) return;
+      var color = null;
+      try { color = localStorage.getItem('toresyoku-theme-v1:' + accountId); } catch (e) { return; }
+      if (!/^#[0-9a-f]{6}$/i.test(color || '')) return;
+      document.documentElement.style.setProperty('--theme', color);
+      document.documentElement.dataset.theme = color;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', color);
+    })();
+  </script>
+</th:block>
+
+<!--
+  ロゴ画像の赤をテーマカラーへずらすフィルター。計算はダッシュボードの app.js の syncTheme() と同じ。
+  上部バーの中から読み込む（img の style="filter:url(#brand-theme-color)" が参照する）。
+-->
+<th:block th:fragment="site-logo-filter">
+  <svg class="brand-color-filter" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="brand-theme-color" color-interpolation-filters="sRGB"><feColorMatrix id="brand-theme-matrix" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter></defs></svg>
+  <script>
+    (function () {
+      var color = document.documentElement.dataset.theme;
+      if (!color) return;
+      var rgb = [1, 3, 5].map(function (i) { return parseInt(color.slice(i, i + 2), 16); });
+      var r = (rgb[0] - 201) / 167, g = (rgb[1] - 34) / 167, b = (rgb[2] - 40) / 167;
+      document.getElementById('brand-theme-matrix').setAttribute('values',
+        [1 + r, -r, 0, 0, 0, g, 1 - g, 0, 0, 0, b, -b, 1, 0, 0, 0, 0, 0, 1, 0]
+          .map(function (v) { return Number(v.toFixed(6)); }).join(' '));
+    })();
+  </script>
+</th:block>
+
+<!-- 戻り先・名前・ログアウト付き（/ai-status）。 -->
+<header class="global-header" th:fragment="site-header">
+  <th:block th:replace="~{fragments/site :: site-logo-filter}"></th:block>
+  <a class="brand" th:href="@{/dashboard}" aria-label="トレ食 ダッシュボード">
+    <img class="brand-emblem" th:src="@{/images/brand.jpg}" style="filter:url(#brand-theme-color)" alt="">
+    <span class="brand-name"><strong>トレ<span>食</span></strong><small>食事とトレーニングの記録</small></span>
+  </a>
+  <div class="header-actions">
+    <a th:href="@{/dashboard}">← ダッシュボードに戻る</a>
+    <span class="header-name" th:if="${loginUser != null}" th:text="${loginUser.displayName} + ' さん'">名前 さん</span>
+    <form th:action="@{/logout}" method="post">
+      <button type="submit">ログアウト</button>
+    </form>
+  </div>
+</header>
+
+<!-- ロゴと「トップへ」だけ（エラー画面。未ログインでも出るため）。 -->
+<header class="global-header" th:fragment="site-header-min">
+  <th:block th:replace="~{fragments/site :: site-logo-filter}"></th:block>
+  <a class="brand" th:href="@{/}" aria-label="トレ食 トップへ">
+    <img class="brand-emblem" th:src="@{/images/brand.jpg}" style="filter:url(#brand-theme-color)" alt="">
+    <span class="brand-name"><strong>トレ<span>食</span></strong><small>食事とトレーニングの記録</small></span>
+  </a>
+  <div class="header-actions">
+    <a th:href="@{/}">トップへ</a>
+  </div>
+</header>
+
+<footer class="foot" th:fragment="site-footer">チャレキャラ 2026 / トレ食</footer>
+
+</body>
+</html>
+

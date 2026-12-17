@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- UserMapper.java の各メソッドに対応する SQL。namespace は interface の完全名。 -->
+<mapper namespace="com.example.toresyoku.mapper.UserMapper">
+
+    <!-- map-underscore-to-camel-case=true なので login_id → loginId は自動で対応づく。 -->
+    <sql id="columns">
+        id, login_id, display_name, password_hash, created_at, updated_at
+    </sql>
+
+    <select id="findByLoginId" resultType="User">
+        SELECT <include refid="columns"/>
+        FROM `user`
+        WHERE login_id = #{loginId}
+    </select>
+
+    <select id="findById" resultType="User">
+        SELECT <include refid="columns"/>
+        FROM `user`
+        WHERE id = #{id}
+    </select>
+
+    <select id="existsByLoginId" resultType="boolean">
+        SELECT EXISTS (SELECT 1 FROM `user` WHERE login_id = #{loginId})
+    </select>
+
+    <!-- トランザクションが終わるまで、同じユーザーの行を他の処理に書き換えさせない。 -->
+    <select id="lockById" resultType="long">
+        SELECT id FROM `user` WHERE id = #{id} FOR UPDATE
+    </select>
+
+    <update id="updateDisplayName">
+        UPDATE `user` SET display_name = #{displayName} WHERE id = #{id}
+    </update>
+
+    <!-- useGeneratedKeys で AUTO_INCREMENT の値を user.id へ書き戻す。 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `user` (login_id, display_name, password_hash)
+        VALUES (#{loginId}, #{displayName}, #{passwordHash})
+    </insert>
+
+</mapper>
+
+

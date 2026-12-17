@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c92228">
+  <title>エラー - トレ食</title>
+  <link rel="icon" type="image/jpeg" th:href="@{/images/brand.jpg}">
+  <link rel="stylesheet" th:href="@{/css/page.css}">
+  <th:block th:replace="~{fragments/site :: site-theme}"></th:block>
+</head>
+<body>
+<!--
+  Spring Boot がエラー時に出す画面（既定の真っ白な Whitelabel Error Page の代わり）。
+  status は Spring Boot が渡す HTTP ステータス。詳しい原因はサーバーのログを見る（画面には出さない）。
+  未ログインでも出るので、上部バーはロゴと「トップへ」だけの site-header-min を使う。
+-->
+<div th:replace="~{fragments/site :: site-header-min}"></div>
+
+<main class="error-shell">
+  <p class="error-code"><small>ERROR</small><span th:text="${status}">500</span></p>
+
+  <h1 th:text="${status == 404} ? 'ページが見つかりません' : 'うまく表示できませんでした'">うまく表示できませんでした</h1>
+  <p class="lead" th:if="${status == 404}">URL が間違っているか、記録が削除された可能性があります。</p>
+  <p class="lead" th:if="${status == 400}">入力内容を確認して、もう一度お試しください。</p>
+  <p class="lead" th:unless="${status == 404 or status == 400}">時間をおいて、もう一度お試しください。</p>
+
+  <div class="error-actions">
+    <a class="button" th:href="@{/}">トップへ戻る</a>
+  </div>
+</main>
+
+<footer th:replace="~{fragments/site :: site-footer}"></footer>
+</body>
+</html>
+

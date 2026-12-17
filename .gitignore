@@ -1,0 +1,58 @@
+HELP.md
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### トレ食: APIキー（コミット禁止） ###
+secrets.properties
+# ログイン保持の署名鍵（初回起動時に自動で作られる）
+.local/
+
+### 個人用（チームには共有しない） ###
+CLAUDE.md
+.claude/
+.local/remember-me.key
+
+
+# 公開前に除外
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.sql.gz
+*.dump

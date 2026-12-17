@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja" >
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#c92228">
+<title>トレ食 — 体験デモ</title>
+<link rel="icon" type="image/jpeg" href="images/brand.jpg">
+<script>
+window.dashboardConfig = {
+ csrfUrl: '/api/csrf',
+ recordsUrl: '/api/records',
+ profileUrl: '/api/dashboard-profile',
+ historyUrls: {meal: '/api/meal-chat/history',workout: '/api/workout-chat/history'},
+ chatUrls: {meal: '/api/meal-chat',workout: '/api/workout-chat'},
+ chatChecksUrl: '/api/chat-checks',
+ estimateUrl: '/api/calorie-estimate',
+ accountId: 'public-demo',
+ profile: {}
+};
+</script>
+<script defer src="js/demo-backend.js"></script>
+<script defer src="js/dashboard-api.js"></script>
+<meta name="youtube-videos-url" content="/api/youtube-videos">
+<link rel="stylesheet" href="css/suggestion-videos.css">
+<script defer src="js/suggestion-videos.js"></script>
+<link rel="stylesheet" href="css/dashboard/base.css">
+<link rel="stylesheet" href="css/dashboard/layout.css">
+<link rel="stylesheet" href="css/dashboard/journal.css">
+<link rel="stylesheet" href="css/dashboard/reports.css">
+<link rel="stylesheet" href="css/dashboard/brand.css">
+<link rel="stylesheet" href="css/dashboard/energy.css">
+<script defer src="js/daily-energy.js"></script>
+<script defer src="js/dashboard/energy.js"></script>
+<script defer src="js/dashboard/live-api.js"></script>
+<script defer src="js/dashboard/metrics.js"></script>
+<script defer src="js/dashboard/reports.js"></script>
+<script defer src="js/dashboard/journal.js"></script>
+<script defer src="js/dashboard/app.js"></script>
+<link rel="stylesheet" href="css/dashboard/companion.css">
+<link rel="stylesheet" href="css/dashboard/gym-scene.css">
+<script defer src="js/dashboard/buddy-exercises.js"></script>
+<script defer src="js/dashboard/companion.js"></script>
+<link rel="stylesheet" href="css/demo.css">
+</head>
+<body data-concept="timeline">
+<div class="street-sky" aria-hidden="true">
+ <div class="street-sun"></div>
+ <div class="street-clouds"></div>
+ <div class="street-tree street-tree-left"></div>
+ <div class="street-tree street-tree-right"></div>
+ <div class="street-rain"></div>
+</div>
+<svg class="brand-color-filter" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="brand-theme-color" color-interpolation-filters="sRGB"><feColorMatrix id="brand-theme-matrix" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter></defs></svg>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="global-header">
+ <a class="brand" href="#home" aria-label="トレ食 ダッシュボード"><img class="brand-emblem" src="images/brand.jpg" style="filter:url(#brand-theme-color)" alt=""><span class="brand-name"><strong>トレ<span>食</span></strong><small>食事とトレーニングの記録</small></span></a>
+ <nav class="desktop-nav" aria-label="メインナビゲーション"><a href="#home" data-page="home">記録</a><a href="#consult" data-page="consult">相談</a><a href="#menu" data-page="menu">メニュー</a><a href="#review" data-page="review">振り返り</a></nav>
+ <div class="header-actions"><button class="profile-link" data-action="profile" aria-label="プロフィール"><i data-icon="user"></i><span>プロフィール</span></button><span id="sidebar-name" hidden></span></div>
+</header>
+<div class="app-shell">
+ <div class="demo-notice"><span class="demo-label">体験デモ</span><p>架空の初期データを使用しています。AIは模擬応答、記録はこのブラウザに保存されます。</p><button type="button" id="demo-info">デモの仕組み</button></div>
+ <span id="page-crumb" hidden>ダッシュボード</span>
+ <main id="main" tabindex="-1"></main>
+ <div class="gym-room" aria-hidden="true">
+  <div class="gym-wall-mirror"></div>
+  <div class="gym-dumbbell-rack">
+   <div class="gym-dumbbell-shelf"><i></i><i></i><i></i><i></i></div>
+   <div class="gym-dumbbell-shelf"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="gym-bench-press">
+   <i class="gym-bench-upright"></i><i class="gym-bench-upright"></i>
+   <span class="gym-bench-bar"><i></i><i></i></span>
+   <div class="gym-bench-seat"></div>
+  </div>
+ </div>
+</div>
+<div class="street-sidewalk" aria-hidden="true">
+ <div class="park-scenery">
+  <div class="park-hills"></div>
+  <div class="park-trees"></div>
+  <div class="park-fence"></div>
+  <div class="park-path"></div>
+ </div>
+ <div class="gym-sill"><div class="gym-entrance"><span>入口</span></div></div>
+</div>
+<nav class="mobile-nav" aria-label="モバイルナビゲーション"><a href="#home" data-page="home">記録</a><a href="#consult" data-page="consult">相談</a><a href="#menu" data-page="menu">メニュー</a><a href="#review" data-page="review">振り返り</a></nav>
+<dialog id="modal" aria-labelledby="modal-title"><div class="modal-heading"><div><p class="eyebrow" id="modal-eyebrow">トレ食</p><h2 id="modal-title"></h2></div><button class="icon-button" data-action="close" aria-label="閉じる"><i data-icon="x"></i></button></div><div id="modal-content"></div></dialog><div id="toast" role="status" aria-live="polite"></div>
+<form id="logout-form" method="post" hidden></form>
+<aside id="gym-buddy" aria-label="棒人間くん" hidden>
+ <div class="buddy-position"><button type="button" class="buddy-character" aria-label="棒人間くんに話しかける"><canvas width="352" height="336" aria-hidden="true"></canvas></button>
+ <div class="buddy-balloon" hidden><span class="buddy-name">棒人間くん</span><span class="buddy-line"></span></div></div>
+ <span class="buddy-announcement" role="status" aria-live="polite"></span>
+</aside>
+<noscript><p class="app-shell">記録画面を使うにはJavaScriptを有効にしてください。</p></noscript>
+</body></html>
+

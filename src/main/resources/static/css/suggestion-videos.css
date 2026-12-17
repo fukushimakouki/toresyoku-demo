@@ -1,0 +1,19 @@
+.suggestion-videos { margin-top: 14px; padding-top: 12px; border-top: 1px solid #bbb; min-width: 0; }
+.menu-card > [data-meal-video] { grid-column: 1 / -1; }
+.menu-card > [data-meal-video]:empty { display: none; }
+.suggestion-videos__heading { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
+.suggestion-videos__status, .suggestion-video__source { margin: 6px 0; color: #555; font-size: 12px; line-height: 1.6; }
+.suggestion-video { margin: 10px 0; max-width: 560px; padding: 10px; background: #fff; border: 1px solid #ccc; }
+.suggestion-video__play { position: relative; display: block; width: 100%; min-height: 120px; padding: 0; overflow: hidden; border: 0; background: #222; cursor: pointer; }
+.suggestion-video__play img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.suggestion-video__play span { position: absolute; inset: auto 0 0; padding: 10px; background: #000c; color: white; text-align: center; font-size: 14px; }
+.suggestion-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; border: 0; }
+.suggestion-video__title { margin: 10px 0 4px; font-size: 14px; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.suggestion-videos a { color: #a00000; font-size: 12px; text-underline-offset: 3px; }
+.suggestion-videos :focus-visible { outline: 3px solid #151515; outline-offset: 3px; }
+.meal-chat__message .suggestion-videos { white-space: normal; }
+.suggestion-videos__search { display: block; margin: 4px 0 8px; padding: 8px 14px; border: 1px solid #999; background: #fff; color: #222; font: inherit; font-size: 13px; cursor: pointer; }
+.suggestion-videos__search:hover { background: #f3f3f3; }
+.suggestion-videos__status:empty { display: none; }
+.meal-chat__bubble .suggestion-videos { margin-top: 12px; }
+

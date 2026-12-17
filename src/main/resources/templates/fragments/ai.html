@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--
+  AI 呼び出しの結果バッジ。reason は GeminiException.Reason（null なら成功）。
+  色は Kind で決まる（APIが使えない=赤 / 通信・混雑=黄 / AIの返答=青 / その他=灰）。CSS は ai-status.css。
+-->
+<th:block th:fragment="badge(reason)">
+  <span th:if="${reason == null}" class="ai-badge ai-ok">成功</span>
+  <span th:if="${reason != null}" th:class="'ai-badge ai-' + ${reason.kind().name()}"
+        th:text="${reason.kind().label()} + '：' + ${reason.label()}">APIが使えない：利用上限に達した</span>
+</th:block>
+
+</body>
+</html>
+
