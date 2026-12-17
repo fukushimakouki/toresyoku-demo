@@ -8,7 +8,7 @@
 (function(root, factory) {
   const create = factory();
   if (typeof module === 'object' && module.exports) module.exports = create;
-  else root.ToresyokuDemo = create(root.localStorage);
+  else root.ToresyokuDemo = create(root.localStorage, root.dashboardConfig?.accountId);
 })(typeof globalThis !== 'undefined' ? globalThis : this, function() {
   const KEY = 'toresyoku-public-demo-state-v1';
   const clone = x => JSON.parse(JSON.stringify(x));
@@ -38,11 +38,12 @@
     }
     return data;
   }
-  return function create(storage) {
+  return function create(storage, accountId = "public-demo") {
+    const storeKey = accountId === "public-demo" ? KEY : KEY + ":" + accountId;
     let fallback;
-    const read=()=>{ try {const raw=storage?.getItem(KEY);if(raw){const d=JSON.parse(raw);if(d.version===1)return d;}}catch{} if(fallback)return clone(fallback);const d=seed(); persist(d); return d; };
-    const persist=d=>{fallback=clone(d);try{storage?.setItem(KEY,JSON.stringify(d));}catch{}};
-    const reset=()=>{fallback=null;try{storage?.removeItem(KEY);storage?.removeItem('toresyoku-theme-v1:public-demo');storage?.removeItem('toresyoku-buddy-weather:public-demo');}catch{}};
+    const read=()=>{ try {const raw=storage?.getItem(storeKey);if(raw){const d=JSON.parse(raw);if(d.version===1)return d;}}catch{} if(fallback)return clone(fallback);const d=seed(); persist(d); return d; };
+    const persist=d=>{fallback=clone(d);try{storage?.setItem(storeKey,JSON.stringify(d));}catch{}};
+    const reset=()=>{fallback=null;try{storage?.removeItem(storeKey);storage?.removeItem('toresyoku-theme-v1:'+accountId);storage?.removeItem('toresyoku-buddy-weather:'+accountId);}catch{}};
     const error=(message,status=400)=>Object.assign(new Error(message),{status});
     const itemKeys = (topic, exchange) => topic==='meal'
       ? meals.filter(([k])=>exchange.meal?.[k]).map(([key,type])=>({key,type,name:exchange.meal[key],calories:exchange.meal[key+'Calories']}))

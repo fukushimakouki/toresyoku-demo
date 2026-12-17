@@ -159,13 +159,21 @@
         if(news){lastReport=news;say(news.text,news.pose,true);}
     }
     function settings(){
-        const opts=[['auto','デモの天気（晴れ）'],['dry','晴れを試す'],['rain','雨を試す']];
-        return '<details class="buddy-settings form-disclosure"><summary>棒人間くん</summary><label class="field"><span>天気の演出</span><select id="buddy-weather">'+opts.map(([k,label])=>'<option value="'+k+'" '+(mode===k?'selected':'')+'>'+label+'</option>').join('')+'</select></label><p class="form-note"><span id="buddy-weather-note">'+weatherNote+'</span>　デモ天気</p><button type="button" id="buddy-motion" class="text-button">'+(frozen?'散歩を再開':'散歩を一時停止')+'</button></details>';
+        const opts=[['auto','北九州市の天気に合わせる'],['dry','晴れを試す'],['rain','雨を試す']];
+        return '<details class="buddy-settings form-disclosure"><summary>棒人間くん</summary><label class="field"><span>天気の演出</span><select id="buddy-weather">'+opts.map(([k,label])=>'<option value="'+k+'" '+(mode===k?'selected':'')+'>'+label+'</option>').join('')+'</select></label><p class="form-note"><span id="buddy-weather-note">'+weatherNote+'</span>　天気データ提供 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p><button type="button" id="buddy-motion" class="text-button">'+(frozen?'散歩を再開':'散歩を一時停止')+'</button></details>';
     }
     async function weather() {
         const version=++requestVersion;
         let wet=mode==='rain', note=wet?'雨の演出中です。':'晴れの演出中です。';
-        if(mode==='auto'){wet=false;note='デモの晴れの演出中です。';}
+        if(mode==='auto'){
+            try {
+                const response=await fetch('https://api.open-meteo.com/v1/forecast?latitude=33.88&longitude=130.88&current=rain,showers',{signal:AbortSignal.timeout(7000),credentials:'omit',referrerPolicy:'no-referrer'});
+                if(!response.ok) throw Error();
+                const {current}=await response.json();
+                if(!Number.isFinite(current.rain)||!Number.isFinite(current.showers)) throw Error();
+                wet=current.rain+current.showers>0;note=wet?'北九州市に雨が降っています。':'北九州市の降雨はありません。';
+            } catch { note='天気を取得できなかったため、通常の散歩を表示しています。'; }
+        }
         if(version!==requestVersion)return;
         root.classList.toggle('wet',wet);
         document.body.dataset.weather=wet?'rain':'dry';weatherNote=note;

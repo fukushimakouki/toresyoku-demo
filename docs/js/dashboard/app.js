@@ -466,7 +466,7 @@ function openProfile() {
  </form>
  <details class="profile-appearance form-disclosure"><summary>テーマカラー ${icon('chevron-right')}</summary><div class="theme-options">${['#c92228', '#c36526', '#327c9b', '#8b6598'].map((c, i) => `<button class="theme-swatch ${data.theme === c ? 'active' : ''}" data-action="theme" data-value="${c}" style="background:${c}" aria-label="${['レッド', 'オレンジ', 'ブルー', 'パープル'][i]}に変更"></button>`).join('')}<input id="custom-color" type="color" value="${data.theme}" aria-label="好きなテーマカラーを選ぶ"></div><button class="text-button" data-action="reset-theme" style="margin-top:12px">標準の色に戻す</button><p class="form-note">テーマカラーは選ぶとすぐに反映されます。</p></details>
  ${window.GymBuddy?.settings() || ''}
- <div class="profile-divider"></div><button class="text-button danger" data-action="logout">${icon('logout')}デモデータを初期化</button>`,
+ <div class="profile-divider"></div><button class="text-button danger" data-action="logout">${icon('logout')}ログアウト</button>`,
     'プロフィール',
   );
 }
@@ -819,7 +819,7 @@ function renderChat(topic) {
     ],
     topic,
     '相談する内容',
-  )}<div class="chat-shell" id="chat-topic-content" role="tabpanel" aria-labelledby="chat-topic-${topic}">${chatAchievementStrip()}<div class="chat-messages" id="chat-messages" role="log" aria-label="相談の履歴" aria-live="polite"><div class="chat-bubble">${meal ? '使いたい食材、予算、調理に使える時間などを入力してください。' : '使える時間や器具、今日の体調などを入力してください。'}</div>${messages.map((m) => `<div class="chat-bubble ${m.role === 'user' ? 'user' : ''}">${m.sample ? '<small>デモAI・サンプル応答</small>' : ''}${esc(m.text)}${messageMenu(m.menu, topic, m.exchangeId, m.checkState)}</div>`).join('')}${status.busy ? '<div class="chat-bubble chat-thinking" role="status">返答を考えています…</div>' : ''}</div>${status.error ? `<p class="save-error" role="alert">${esc(status.error)}</p>${!status.loaded ? '<button class="text-button" data-action="retry-chat">会話の読み込みを再試行</button>' : ''}` : ''}<div class="prompt-chips">${(meal ? ['使いたい食材がある', 'コンビニで選びたい', '今日のおすすめは？'] : ['自宅で運動したい', '疲れている日の運動', '今日のおすすめは？']).map((s) => `<button data-action="prompt" data-value="${s}" ${status.busy ? 'disabled' : ''}>${s}</button>`).join('')}</div><form id="chat-form" class="chat-composer"><textarea name="message" rows="1" required maxlength="1000" placeholder="相談したい内容を入力" aria-label="相談したい内容" ${status.busy ? 'disabled' : ''}>${esc(status.draft)}</textarea><button type="submit" aria-label="メッセージを送る" ${status.busy ? 'disabled' : ''}>${icon('up')}</button></form></div></section>`;
+  )}<div class="chat-shell" id="chat-topic-content" role="tabpanel" aria-labelledby="chat-topic-${topic}">${chatAchievementStrip()}<div class="chat-messages" id="chat-messages" role="log" aria-label="相談の履歴" aria-live="polite"><div class="chat-bubble">${meal ? '使いたい食材、予算、調理に使える時間などを入力してください。' : '使える時間や器具、今日の体調などを入力してください。'}</div>${messages.map((m) => `<div class="chat-bubble ${m.role === 'user' ? 'user' : ''}">${m.sample ? '<small>サンプル応答</small>' : ''}${esc(m.text)}${messageMenu(m.menu, topic, m.exchangeId, m.checkState)}</div>`).join('')}${status.busy ? '<div class="chat-bubble chat-thinking" role="status">返答を考えています…</div>' : ''}</div>${status.error ? `<p class="save-error" role="alert">${esc(status.error)}</p>${!status.loaded ? '<button class="text-button" data-action="retry-chat">会話の読み込みを再試行</button>' : ''}` : ''}<div class="prompt-chips">${(meal ? ['使いたい食材がある', 'コンビニで選びたい', '今日のおすすめは？'] : ['自宅で運動したい', '疲れている日の運動', '今日のおすすめは？']).map((s) => `<button data-action="prompt" data-value="${s}" ${status.busy ? 'disabled' : ''}>${s}</button>`).join('')}</div><form id="chat-form" class="chat-composer"><textarea name="message" rows="1" required maxlength="1000" placeholder="相談したい内容を入力" aria-label="相談したい内容" ${status.busy ? 'disabled' : ''}>${esc(status.draft)}</textarea><button type="submit" aria-label="メッセージを送る" ${status.busy ? 'disabled' : ''}>${icon('up')}</button></form></div></section>`;
 }
 function resizeChatInput() {
   const input = $('#chat-form textarea');
@@ -1252,7 +1252,7 @@ document.addEventListener('click', async (e) => {
         applyTheme('#c92228');
         break;
       case 'logout':
-        if (confirm('このブラウザのデモ記録・プロフィール・相談履歴を初期状態に戻しますか？')) { window.ToresyokuDemo.reset(); location.hash = 'home'; location.reload(); }
+        window.ToresyokuDemoAuth.logout(); location.href = 'index.html?logout';
         break;
     }
   } catch (error) {
@@ -1442,13 +1442,3 @@ window.addEventListener('hashchange', route);
 route();
 bootstrap();
 
-
-document.getElementById('demo-info').addEventListener('click', () => {
-  const c = window.ToresyokuDemo.context(state.aiTab || 'meal');
-  modal('デモの仕組み', `<p class="section-description">本番版の操作とAPIのデータ形式を維持しています。サーバーのAPIをブラウザ内で再現し、外部AIは模擬応答、DBは端末内の保存に置き換えています。</p><div class="demo-flow">
-    <div><strong>相談に使うデータ</strong><small>プロフィール、体重の直近14日間（${c.weights.length}件）、食事・運動の直近7日間（${c.activities.length}件）、相談履歴の直近6往復（${c.history.length / 2}往復）、提案の達成率（${c.achievement.totalCount ? c.achievement.percent + '%' : '未提案'}）</small></div>
-    <div><strong>① 相談 → ② 模擬AIが文脈を確認</strong><small>希望・運動環境や最近の記録から、デモ用のルールで内容を選びます。生成AIへの送信はありません。</small></div>
-    <div><strong>③ メニュー提案 → ④ 実施チェック</strong><small>通常と同じ形式でメニューを表示し、保存した実施項目は記録へ反映します。</small></div>
-    <div><strong>⑤ 振り返り → ⑥ 次回の相談</strong><small>達成率・記録・履歴を次の相談の文脈に含めます。カロリーは架空の機能確認用データです。</small></div>
-  </div><p class="form-note">デモなので個人情報を入力しないでください。保存情報はこの端末の同じブラウザだけに残ります。</p><button class="button primary" data-action="close">閉じる</button>`, '体験デモ');
-});

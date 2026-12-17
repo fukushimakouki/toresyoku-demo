@@ -54,3 +54,12 @@ test('future date validation; 7-day activities and recent proposal limits',async
  const {api,d}=client();await assert.rejects(()=>api.saveDay('2099-01-01',{weight:65,steps:0,meals:[],workouts:[]}),/日付/);
  assert.ok(d.context('meal').activities.length<=20);assert.ok(d.context('meal').weights.length<=14);
 });
+
+test('demo login and registration keep accounts isolated; no password persisted',async()=>{
+ const storage=store(), session=store(), auth=require('../docs/js/demo-auth.js')(storage,session);
+ assert.equal(auth.current(),null);assert.equal(auth.login('demo','wrong'),false);assert.equal(auth.login('demo','demo1234'),true);assert.equal(auth.current(),'public-demo');auth.logout();assert.equal(auth.current(),null);
+ const fields={loginId:'example_123',password:'demo1234',passwordConfirm:'demo1234',displayName:'テスト',age:'21',gender:'回答しない',heightCm:'170',activityLevel:'通学・買い物などで歩く',environment:'ジムに通える'};
+ const account=auth.register(fields);assert.equal(auth.pendingId(),'example_123');assert.equal(auth.login(fields.loginId,fields.password),true);assert.equal(auth.current(),account);
+ const d=create(storage,account);assert.equal(d.context('meal').profile.displayName,'テスト');assert.equal(d.context('meal').weights.length,0);assert.equal(create(storage).context('meal').profile.displayName,'体験ユーザー');
+ const saved=storage.getItem('toresyoku-public-demo-state-v1:'+account);assert.ok(!saved.includes('demo1234'));assert.throws(()=>auth.register(fields),/登録済み/);auth.logout();assert.equal(auth.current(),null);assert.equal(auth.login(fields.loginId,fields.password),true);
+});

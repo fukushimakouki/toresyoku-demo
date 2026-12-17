@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新規登録 - トレ食</title>
+  <link rel="stylesheet" href="css/auth.css">
+  <script defer src="js/demo-auth.js"></script>
+  <script defer src="js/demo-auth-page.js"></script>
+</head>
+<body>
+<main class="auth-layout">
+  <div class="auth-artwork">
+    <img src="images/auth-brand.webp" alt="トレ食 — 食事 × トレーニング = 理想の自分へ"
+         width="1322" height="1190" fetchpriority="high">
+  </div>
+
+  <section class="auth-panel" aria-labelledby="auth-title">
+    <div class="auth-content auth-content--signup">
+      <h1 id="auth-title">新規登録</h1>
+
+      <p class="auth-intro">身体の基本情報を入力して、トレ食をはじめましょう。<br>任意の項目は、あとから設定できます。<br>公開デモのため架空の情報を入力してください。パスワードは固定です。AIはサンプル応答です。</p>
+
+      <form id="demo-signup" action="#" method="post" class="auth-form auth-form--signup">
+        <fieldset class="auth-section">
+          <legend>アカウント情報</legend>
+          <div class="auth-field">
+            <label for="loginId">ユーザーID <span class="auth-required">必須</span></label>
+            <input type="text" id="loginId" name="loginId" autocomplete="off" autocapitalize="none"
+                   spellcheck="false" required minlength="3" maxlength="50" pattern="[a-zA-Z0-9_]+"
+                   aria-describedby="loginId-help loginId-error">
+            <p id="loginId-help" class="auth-help">半角英数字・_ で3〜50文字</p>
+            <p id="loginId-error" class="auth-error" role="alert" hidden></p>
+          </div>
+          <div class="auth-field">
+            <label for="password">パスワード <span class="auth-required">必須</span></label>
+            <input type="password" id="password" name="password" autocomplete="off" readonly value="demo1234" required
+                   minlength="8" maxlength="72" aria-describedby="password-help password-error">
+            <p id="password-help" class="auth-help">公開デモ専用の固定パスワードです（変更不可）</p>
+            <p id="password-error" class="auth-error" role="alert" hidden></p>
+          </div>
+          <div class="auth-field">
+            <label for="passwordConfirm">パスワード（確認） <span class="auth-required">必須</span></label>
+            <input type="password" id="passwordConfirm" name="passwordConfirm" autocomplete="off" readonly value="demo1234" required
+                   minlength="8" maxlength="72" aria-describedby="passwordConfirm-error">
+            <p id="passwordConfirm-error" class="auth-error" role="alert" hidden></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="auth-section">
+          <legend>基本情報</legend>
+          <div class="auth-grid">
+            <div class="auth-field">
+              <label for="displayName">表示名 <span class="auth-optional">任意</span></label>
+              <input type="text" id="displayName" name="displayName" autocomplete="nickname" maxlength="50"
+                     aria-describedby="displayName-help displayName-error">
+              <p id="displayName-error" class="auth-error" role="alert" hidden></p>
+            </div>
+            <div class="auth-field">
+              <label for="age">年齢 <span class="auth-required">必須</span></label>
+              <div class="auth-input-unit">
+                <input type="number" id="age" name="age" min="15" max="90" step="1" inputmode="numeric"
+                       required aria-describedby="age-unit age-error">
+                <span id="age-unit" class="auth-unit">歳</span>
+              </div>
+              <p id="age-error" class="auth-error" role="alert" hidden></p>
+            </div>
+          </div>
+          <p id="displayName-help" class="auth-help">表示名を省略すると、ユーザーIDを表示します。</p>
+
+          <div class="auth-grid">
+            <div class="auth-field">
+              <label for="gender">性別 <span class="auth-required">必須</span></label>
+              <select id="gender" name="gender" required aria-describedby="gender-error">
+                <option value="">選択してください</option>
+                <option value="男性">男性</option>
+                <option value="女性">女性</option>
+                <option value="回答しない">回答しない</option>
+              </select>
+              <p id="gender-error" class="auth-error" role="alert" hidden></p>
+            </div>
+            <div class="auth-field">
+              <label for="heightCm">身長 <span class="auth-required">必須</span></label>
+              <div class="auth-input-unit">
+                <input type="number" id="heightCm" name="heightCm" min="100" max="250" step="1" inputmode="numeric"
+                       required aria-describedby="heightCm-unit heightCm-error">
+                <span id="heightCm-unit" class="auth-unit">cm</span>
+              </div>
+              <p id="heightCm-error" class="auth-error" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="activityLevel">普段の過ごし方 <span class="auth-required">必須</span></label>
+            <select id="activityLevel" name="activityLevel" required aria-describedby="activityLevel-help activityLevel-error">
+              <option value="">選択してください</option>
+              <option value="座って過ごすことが多い">座って過ごすことが多い</option>
+              <option value="通学・買い物などで歩く">通学・買い物などで歩く</option>
+              <option value="立ち仕事や体を動かす仕事が多い">立ち仕事や体を動かす仕事が多い</option>
+            </select>
+            <p id="activityLevel-help" class="auth-help">日常の消費カロリーの計算に使います。歩数と運動は別に加算します。</p>
+            <p id="activityLevel-error" class="auth-error" role="alert" hidden></p>
+          </div>
+
+          <div class="auth-field">
+            <label for="environment">運動環境 <span class="auth-required">必須</span></label>
+            <select id="environment" name="environment" required aria-describedby="environment-error">
+              <option value="">選択してください</option>
+              <option value="自宅（自重トレのみ）">自宅（自重トレのみ）</option>
+                <option value="自宅（ダンベルあり）">自宅（ダンベルあり）</option>
+                <option value="ジムに通える">ジムに通える</option>
+                <option value="外を走れる">外を走れる</option>
+            </select>
+            <p id="environment-error" class="auth-error" role="alert" hidden></p>
+          </div>
+
+          <div class="auth-field">
+            <label for="allergy">アレルギー・苦手な食べ物 <span class="auth-optional">任意</span></label>
+            <input type="text" id="allergy" name="allergy" maxlength="200" placeholder="例：卵アレルギー、牛乳が苦手"
+                   aria-describedby="allergy-error">
+            <p id="allergy-error" class="auth-error" role="alert" hidden></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="auth-section" aria-describedby="goal-error">
+          <legend>体づくりの目標 <span class="auth-optional">任意</span></legend>
+          <div class="auth-goals">
+            <label class="auth-goal"><input type="radio" name="goal" value="体を絞りたい"><span>体を絞りたい</span></label>
+            <label class="auth-goal"><input type="radio" name="goal" value="筋肉をつけたい"><span>筋肉をつけたい</span></label>
+            <label class="auth-goal"><input type="radio" name="goal" value="体重を増やしたい"><span>体重を増やしたい</span></label>
+            <label class="auth-goal"><input type="radio" name="goal" value="健康を維持したい"><span>健康を維持したい</span></label>
+            <label class="auth-goal auth-goal--unset">
+              <input type="radio" name="goal" value="">
+              <span>指定しない</span>
+            </label>
+          </div>
+          <p id="goal-error" class="auth-error" role="alert" hidden></p>
+        </fieldset>
+
+        <fieldset class="auth-section">
+          <legend>目標の数値 <span class="auth-optional">任意</span></legend>
+          <div class="auth-grid">
+            <div class="auth-field">
+              <label for="targetWeightKg">目標体重</label>
+              <div class="auth-input-unit">
+                <input type="number" id="targetWeightKg" name="targetWeightKg" min="30" max="200" step="0.1"
+                       inputmode="decimal" aria-describedby="targetWeightKg-unit targetWeightKg-error">
+                <span id="targetWeightKg-unit" class="auth-unit">kg</span>
+              </div>
+              <p id="targetWeightKg-error" class="auth-error" role="alert" hidden></p>
+            </div>
+            <div class="auth-field">
+              <label for="targetDate">目標日</label>
+              <input type="date" id="targetDate" name="targetDate" aria-describedby="targetDate-error">
+              <p id="targetDate-error" class="auth-error" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="targetCalories">1日の目標カロリー</label>
+            <div class="auth-input-unit">
+              <input type="number" id="targetCalories" name="targetCalories" min="500" max="10000" step="1"
+                     inputmode="numeric" aria-describedby="targetCalories-unit targetCalories-error">
+              <span id="targetCalories-unit" class="auth-unit">kcal</span>
+            </div>
+            <p id="targetCalories-error" class="auth-error" role="alert" hidden></p>
+          </div>
+        </fieldset>
+
+        <p id="auth-signup-error" class="auth-alert" role="alert" hidden></p>
+        <button type="submit" class="auth-submit">登録する</button>
+      </form>
+
+      <p class="auth-switch"><a href="index.html">ログインはこちら</a></p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
+
